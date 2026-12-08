@@ -6,12 +6,15 @@
            review="review.lineageos.org" />
 
   <remote  name="private"
-           fetch="ssh://git@github.com" />
+           fetch="https://git@github.com" />
 
   <remote  name="aosp"
-           fetch="https://android.googlesource.com"
+           fetch="https://mirrors.ustc.edu.cn/aosp"
            review="android-review.googlesource.com"
            revision="refs/tags/android-15.0.0_r32" />
+
+  <remote  name="rk3588-panthor"
+           fetch="https://github.com/jacobchencc/" />
 
   <default revision="refs/heads/lineage-22.2"
            remote="github"
@@ -304,7 +307,9 @@
   <project path="external/libcxxabi" name="platform/external/libcxxabi" groups="pdk" remote="aosp" />
   <project path="external/libdav1d" name="platform/external/libdav1d" groups="pdk" remote="aosp" />
   <project path="external/libdivsufsort" name="platform/external/libdivsufsort" groups="pdk" remote="aosp" />
-  <project path="external/libdrm" name="platform/external/libdrm" groups="pdk" remote="aosp" />
+  <project path="external/libdrm" name="platform/external/libdrm" groups="pdk,rk3588-mali"
+           remote="aosp" revision="879d16ce215c5970d4a206f386f7a16ee24069ba"
+           upstream="refs/tags/android-15.0.0_r32" />
   <project path="external/libepoxy" name="platform/external/libepoxy" groups="pdk" remote="aosp" />
   <project path="external/libese" name="platform/external/libese" groups="pdk" remote="aosp" />
   <project path="external/libevent" name="platform/external/libevent" groups="pdk" remote="aosp" />
@@ -361,7 +366,9 @@
   <project path="external/marisa-trie" name="platform/external/marisa-trie" groups="pdk" remote="aosp" />
   <project path="external/mbedtls" name="platform/external/mbedtls" groups="pdk" remote="aosp" />
   <project path="external/mdnsresponder" name="platform/external/mdnsresponder" groups="pdk" remote="aosp" />
-  <project path="external/mesa3d" name="platform/external/mesa3d" groups="pdk-cw-fs,pdk-fs" remote="aosp" />
+  <project path="external/mesa3d" name="platform/external/mesa3d" groups="pdk-cw-fs,pdk-fs,rk3588-mali"
+           remote="aosp" revision="33bec09ca381948a3d8bcfcb42ce11c9d253cb06"
+           upstream="refs/tags/android-15.0.0_r32" />
   <project path="external/mime-support" name="platform/external/mime-support" groups="pdk" remote="aosp" />
   <project path="external/minigbm" name="platform/external/minigbm" groups="pdk" remote="aosp" />
   <project path="external/minijail" name="platform/external/minijail" groups="pdk" remote="aosp" />
@@ -1008,6 +1015,11 @@
   <project path="trusty/vendor/google/aosp" name="trusty/vendor/google/aosp" groups="trusty,pdk" remote="aosp">
     <copyfile src="lk_inc.mk" dest="lk_inc.mk" />
   </project>
+
+  <!-- Panthor sources for a separate Rockchip Linux 5.10 host kernel build. -->
+  <project path="kernel/rockchip/panthor-linux5.10" name="panthor-linux5.10" groups="rk3588-mali"
+           remote="rk3588-panthor" revision="d8cfff7372e5afda293ecfea0a10bde1e3431e75"
+           upstream="refs/heads/main" />
 
   <include name="snippets/lineage.xml" />
   <include name="snippets/pixel.xml" />
