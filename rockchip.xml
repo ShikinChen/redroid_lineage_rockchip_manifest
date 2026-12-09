@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<manifest>
-  <remote name="rockchip-mpp" fetch="https://github.com/rockchip-linux/" />
-
-  <!-- 同步 RK3588 视频硬件编解码底层库，供后续适配 Android Codec2。 -->
-  <project path="external/rockchip/mpp" name="mpp" remote="rockchip-mpp" groups="rk3588-codec"
-           revision="9b56348cc61393c84662e6d6dd78feae67773a36" upstream="refs/heads/develop" />
-</manifest>

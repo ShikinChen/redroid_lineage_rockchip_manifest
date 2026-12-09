@@ -1023,7 +1023,7 @@
            upstream="refs/heads/main" />
 
   <include name="redroid.xml" />
-  <include name="rockchip.xml" />
+  <include name="redroid_rockchip.xml" />
   <include name="snippets/lineage.xml" />
   <include name="snippets/pixel.xml" />
 </manifest>

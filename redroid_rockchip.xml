@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote name="me-shiki" fetch="https://github.com/ShikinChen/" />
+
+  <!-- 同步 RK3588 视频硬件编解码底层库，供后续适配 Android Codec2。 -->
+  <project path="external/rockchip/mpp" name="mpp" remote="me-shiki" groups="rk3588-codec"
+           revision="9b56348cc61393c84662e6d6dd78feae67773a36" upstream="refs/heads/redroid-lineage-22.2" />
+
+  <!-- 以下项目源自 19.1 的 snippets/rockchip.xml，目前用于 Android 15 移植参考。
+       各旧源码目录通过 .find-ignore 暂时跳过 Soong 扫描。 -->
+  <project path="external/rockchip/legacy/libdrm" name="orange_pi_5_plus_external_libdrm"
+           remote="me-shiki" groups="rk3588-legacy" revision="ad5b0ace104fe7ac6a80b73a9bc69033ca64fed8"
+           upstream="refs/heads/redroid-lineage-22.2" clone-depth="1">
+    <!-- Android 15 继续使用 external/libdrm。此副本供比对旧版 Rockchip 修改。 -->
+    <copyfile src=".gitignore" dest="external/rockchip/legacy/.find-ignore" />
+  </project>
+  <project path="device/rockchip/common" name="orange_pi_5_plus_device_rockchip_common"
+           remote="me-shiki" groups="rk3588-legacy" revision="fbb7703302e5371383194c3c7f7cfd912ab941e0"
+           upstream="refs/heads/redroid-lineage-22.2" clone-depth="1">
+    <copyfile src=".gitignore" dest="device/rockchip/.find-ignore" />
+  </project>
+  <project path="vendor/rockchip/common" name="orange_pi_5_plus_vendor_rockchip_common"
+           remote="me-shiki" groups="rk3588-legacy" revision="8afdc45a69519de6816d5bb84868855b86609890"
+           upstream="refs/heads/redroid-lineage-22.2" clone-depth="1">
+    <copyfile src="BoardConfigVendor.mk" dest="vendor/rockchip/.find-ignore" />
+  </project>
+  <project path="hardware/rockchip/libbaseparameter" name="orange_pi_5_plus_hardware_rockchip_libbaseparameter"
+           remote="me-shiki" groups="rk3588-legacy" revision="3f24816e341f13d779fe87451df15a63c2524f35"
+           upstream="refs/heads/redroid-lineage-22.2" clone-depth="1">
+    <copyfile src="Android.bp" dest="hardware/rockchip/.find-ignore" />
+  </project>
+  <project path="hardware/rockchip/libhardware_rockchip" name="orange_pi_5_plus_hardware_rockchip_libhardware_rockchip"
+           remote="me-shiki" groups="rk3588-legacy" revision="e4848e0c72a13ce709462bff7a7130b1ea29a15b"
+           upstream="refs/heads/redroid-lineage-22.2" clone-depth="1" />
+  <project path="hardware/rockchip/libgralloc/bifrost" name="orange_pi_5_plus_hardware_rockchip_libgralloc_bifrost"
+           remote="me-shiki" groups="rk3588-legacy" revision="9a2201baa27dcc87a4904f312b9de6d53b19a64a"
+           upstream="refs/heads/redroid-lineage-22.2" clone-depth="1" />
+  <project path="hardware/rockchip/libgralloc/midgard" name="orange_pi_5_plus_hardware_rockchip_libgralloc_midgard"
+           remote="me-shiki" groups="rk3588-legacy" revision="be7c43b2b93a9ded776135adf05879c868609be5"
+           upstream="refs/heads/redroid-lineage-22.2" clone-depth="1" />
+  <project path="hardware/rockchip/libgralloc/utgard" name="orange_pi_5_plus_hardware_rockchip_libgralloc_utgard"
+           remote="me-shiki" groups="rk3588-legacy" revision="9246273e0e497fc8d5726c6c16be9fffb484ede5"
+           upstream="refs/heads/redroid-lineage-22.2" clone-depth="1" />
+  <project path="vendor/rockchip/hardware/interfaces/codec2" name="orange_pi_5_plus_vendor_rockchip_hardware_interfaces_codec2"
+           remote="me-shiki" groups="rk3588-legacy" revision="f54db43d4512d4b328def04a669b3574a585b060"
+           upstream="refs/heads/redroid-lineage-22.2" clone-depth="1" />
+  <project path="hardware/rockchip/librga" name="orange_pi_5_plus_hardware_rockchip_librga"
+           remote="me-shiki" groups="rk3588-legacy" revision="f2ea269c3d4114930dbcef9dfbdb8c88405297b6"
+           upstream="refs/heads/redroid-lineage-22.2" clone-depth="1" />
+  <project path="hardware/rockchip/librkvpu" name="orange_pi_5_plus_hardware_rockchip_librkvpu"
+           remote="me-shiki" groups="rk3588-legacy" revision="1fa6b2cbe8e9fe8bf9b95f881a2557652bd0d54f"
+           upstream="refs/heads/redroid-lineage-22.2" clone-depth="1" />
+  <project path="hardware/rk29/libgralloc_ump" name="rockchip-android-hardware-rk29-libgralloc_ump"
+           remote="me-shiki" groups="rk3588-legacy" revision="fcd1b33ca9fff45e7ee1511f3ea2d3564c62eefb"
+           upstream="refs/heads/redroid-lineage-22.2" clone-depth="1">
+    <copyfile src="libgralloc_drm.map.txt" dest="hardware/rk29/.find-ignore" />
+  </project>
+</manifest>
