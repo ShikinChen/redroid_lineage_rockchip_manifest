@@ -5,6 +5,9 @@
 
   <project path="device/redroid" name="device_redroid" remote="redroid-shikinchen" groups="redroid-22.2"
            revision="9248d0ee4e28241243c241d8e43faa707b13376e" upstream="refs/heads/redroid-lineage-22.2" />
+  <!-- LineageOS 产品配置、Panthor 构建规则和容器补丁。 -->
+  <project path="device/redroid-lineage" name="device_redroid_lineage" remote="redroid-shikinchen" groups="redroid-22.2"
+           revision="382515483635f05f0c21542731e40923ec0ca5d1" upstream="refs/heads/redroid-lineage-22.2" />
   <project path="device/redroid-prebuilts" name="device_redroid-prebuilts" remote="redroid-shikinchen" groups="redroid-22.2"
            revision="6248d6a71db7222d1b1c4545b90e3850dffca55f" upstream="refs/heads/redroid-lineage-22.2" clone-depth="1" />
   <project path="hardware/redroid/c2" name="redroid-c2" remote="redroid-shikinchen" groups="redroid-22.2"
